@@ -16,7 +16,7 @@ def _bytes_to_bits_string(data: bytes, total_len: int | None = None) -> str:
     s = " ".join(chunks)
     actual_total = total_len if total_len is not None else len(data)
     if actual_total > DISPLAY_LIMIT_BYTES:
-        s += f"\n\n... [Показаны первые {DISPLAY_LIMIT_BYTES} байт из {actual_total}]"
+        s += f"\n\n(Отображены первые {DISPLAY_LIMIT_BYTES} байт из {actual_total})"
     return s
 
 
@@ -75,7 +75,7 @@ class App(tk.Tk):
 
         text_row = ttk.Frame(source_frame)
         text_row.pack(fill="x", pady=(4, 0))
-        ttk.Label(text_row, text="Исходный текст (альтернатива файлу):").pack(
+        ttk.Label(text_row, text="Ввод исходного текста:").pack(
             side="left", anchor="w"
         )
 
